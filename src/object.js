@@ -72,7 +72,7 @@ function object(method, data) {
 							delete data[type][i].$array;
 
 							let queryFilter = isFilter ? data.filter : (data[type][i].filter || null);
-							let { sqlWhere, params } = compileFilterToSQL(queryFilter, data.organization_id);
+							let { sqlWhere, params } = compileFilterToSQL(queryFilter, data.organizationId);
 
 							if (method === "create") {
 								data[type][i] = replaceArray(data[type][i]);
@@ -80,21 +80,21 @@ function object(method, data) {
 								delete data[type][i].modified;
 								
 								const id = data[type][i]._id || `row_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-								const orgId = data.organization_id;
+								const orgId = data.organizationId;
 								const created = {
 									on: new Date(data.timeStamp),
-									by: data.user_id || data.clientId
+									by: data.userId || data.clientId
 								};
 								
 								const recordPayload = { ...data[type][i] };
 								delete recordPayload._id;
-								delete recordPayload.organization_id;
+								delete recordPayload.organizationId;
 								delete recordPayload.created;
 								delete recordPayload.updated;
 								delete recordPayload.modified;
 
 								const sql = `
-									INSERT INTO "${array}" (_id, organization_id, data, created, updated)
+									INSERT INTO "${array}" (_id, organizationId, data, created, updated)
 									VALUES ($1, $2, $3, $4, $5)
 									RETURNING *;
 								`;
@@ -103,14 +103,14 @@ function object(method, data) {
 								process.emit("usage", {
 									type: "egress",
 									data: { sql, queryParams },
-									organization_id: data.organization_id
+									organizationId: data.organizationId
 								});
 								const result = await pool.query(sql, queryParams);
 								
 								process.emit("usage", {
 									type: "ingress",
 									data: result.rows,
-									organization_id: data.organization_id
+									organizationId: data.organizationId
 								});
 
 								if (result.rows.length > 0) {
@@ -124,7 +124,7 @@ function object(method, data) {
 								if (data.filter && data.filter.sort) {
 									const sortClauses = data.filter.sort.map(s => {
 										let dir = s.direction === -1 || s.direction === 'desc' ? 'DESC' : 'ASC';
-										if (["_id", "organization_id"].includes(s.key)) {
+										if (["_id", "organizationId"].includes(s.key)) {
 											return `"${s.key}" ${dir}`;
 										}
 										return `(data->>'${s.key}') ${dir}`;
@@ -139,21 +139,21 @@ function object(method, data) {
 								}
 
 								if (data[type][i]._id && !isFilter) {
-									sql = `SELECT * FROM "${array}" WHERE _id = $1 AND organization_id = $2`;
-									params = [data[type][i]._id, data.organization_id];
+									sql = `SELECT * FROM "${array}" WHERE _id = $1 AND organizationId = $2`;
+									params = [data[type][i]._id, data.organizationId];
 								}
 
 								process.emit("usage", {
 									type: "egress",
 									data: { sql, params },
-									organization_id: data.organization_id
+									organizationId: data.organizationId
 								});
 								const result = await pool.query(sql, params);
 								
 								process.emit("usage", {
 									type: "ingress",
 									data: result.rows,
-									organization_id: data.organization_id
+									organizationId: data.organizationId
 								});
 
 								if (isFilter) {
@@ -209,7 +209,7 @@ function object(method, data) {
 									process.emit("usage", {
 										type: "egress",
 										data: { selectSql, params },
-										organization_id: data.organization_id
+										organizationId: data.organizationId
 									});
 									const selectResult = await pool.query(selectSql, params);
 									
@@ -224,8 +224,8 @@ function object(method, data) {
 							else if (method === "delete") {
 								let sql, queryParams;
 								if (data[type][i]._id) {
-									sql = `DELETE FROM "${array}" WHERE _id = $1 AND organization_id = $2 RETURNING _id;`;
-									queryParams = [data[type][i]._id, data.organization_id];
+									sql = `DELETE FROM "${array}" WHERE _id = $1 AND organizationId = $2 RETURNING _id;`;
+									queryParams = [data[type][i]._id, data.organizationId];
 								} else if (isFilter) {
 									sql = `DELETE FROM "${array}" ${sqlWhere} RETURNING _id;`;
 									queryParams = params;
@@ -235,14 +235,14 @@ function object(method, data) {
 									process.emit("usage", {
 										type: "egress",
 										data: { sql, queryParams },
-										organization_id: data.organization_id
+										organizationId: data.organizationId
 									});
 									const result = await pool.query(sql, queryParams);
 									
 									process.emit("usage", {
 										type: "ingress",
 										data: result.rows,
-										organization_id: data.organization_id
+										organizationId: data.organizationId
 									});
 
 									for (let row of result.rows) {

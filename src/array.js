@@ -43,7 +43,7 @@ function array(method, data) {
 						process.emit("usage", {
 							type: "egress",
 							data: { sql },
-							organization_id: data.organization_id
+							organizationId: data.organizationId
 						});
 
 						const res = await pool.query(sql);
@@ -51,7 +51,7 @@ function array(method, data) {
 						process.emit("usage", {
 							type: "ingress",
 							data: res.rows,
-							organization_id: data.organization_id
+							organizationId: data.organizationId
 						});
 
 						for (let row of res.rows) {
@@ -89,7 +89,7 @@ function array(method, data) {
 								const sql = `
 									CREATE TABLE IF NOT EXISTS "${array}" (
 										_id VARCHAR(50) PRIMARY KEY,
-										organization_id VARCHAR(50),
+										organizationId VARCHAR(50),
 										data JSONB DEFAULT '{}'::jsonb,
 										created JSONB,
 										updated JSONB
@@ -99,7 +99,7 @@ function array(method, data) {
 								process.emit("usage", {
 									type: "egress",
 									data: { sql },
-									organization_id: data.organization_id
+									organizationId: data.organizationId
 								});
 
 								await pool.query(sql);
@@ -123,7 +123,7 @@ function array(method, data) {
 									process.emit("usage", {
 										type: "egress",
 										data: { sql },
-										organization_id: data.organization_id
+										organizationId: data.organizationId
 									});
 
 									await pool.query(sql);
@@ -148,7 +148,7 @@ function array(method, data) {
 									process.emit("usage", {
 										type: "egress",
 										data: { sql },
-										organization_id: data.organization_id
+										organizationId: data.organizationId
 									});
 
 									await pool.query(sql);
