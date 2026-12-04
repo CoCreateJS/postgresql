@@ -1,3 +1,19 @@
+# [3.0.0](https://github.com/CoCreateJS/postgresql/compare/v2.0.2...v3.0.0) (2026-12-04)
+
+
+* feat!: use camelCase identity fields ([7710a63](https://github.com/CoCreateJS/postgresql/commit/7710a63fa166eb4a705016fac2063631003c9d0f))
+
+
+### Bug Fixes
+
+* standardize execute database payloads ([e676b43](https://github.com/CoCreateJS/postgresql/commit/e676b4332d7d4089004c9adea835f09510d11b4f))
+* update server dependencies and database behavior ([d529971](https://github.com/CoCreateJS/postgresql/commit/d529971f345985c8f61a30cddda35739c6a8d201))
+
+
+### BREAKING CHANGES
+
+* Replace organization_id and user_id contracts with organizationId and userId.
+
 ## [2.0.2](https://github.com/CoCreateJS/postgresql/compare/v2.0.1...v2.0.2) (2026-11-07)
 
 
