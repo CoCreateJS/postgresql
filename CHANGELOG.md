@@ -1,3 +1,10 @@
+## [3.0.1](https://github.com/CoCreateJS/postgresql/compare/v3.0.0...v3.0.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* update dependencies and release automation ([cca00ee](https://github.com/CoCreateJS/postgresql/commit/cca00ee2b020989deb382d991e7dd073cb62b159))
+
 # [3.0.0](https://github.com/CoCreateJS/postgresql/compare/v2.0.2...v3.0.0) (2026-12-04)
 
 
